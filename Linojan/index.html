@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechZone Gadget Store</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            color:#222;
+        }
+
+        /* HEADER */
+
+        header{
+            background:linear-gradient(to right,#0f172a,#1e3a8a);
+            color:white;
+            padding:25px;
+            text-align:center;
+            position:sticky;
+            top:0;
+            z-index:1000;
+            box-shadow:0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        header h1{
+            font-size:40px;
+            margin-bottom:10px;
+        }
+
+        header p{
+            font-size:18px;
+        }
+
+        /* NAVIGATION */
+
+        nav{
+            margin-top:20px;
+        }
+
+        nav a{
+            text-decoration:none;
+            color:white;
+            background:#2563eb;
+            padding:10px 18px;
+            margin:5px;
+            border-radius:30px;
+            display:inline-block;
+            transition:0.3s;
+            font-weight:bold;
+        }
+
+        nav a:hover{
+            background:#facc15;
+            color:black;
+            transform:scale(1.05);
+        }
+
+        /* HERO SECTION */
+
+        .hero{
+            background:url('./images/background.avif') center/cover;
+            height:500px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            color:white;
+            position:relative;
+        }
+
+        .hero::before{
+            content:"";
+            position:absolute;
+            inset:0;
+            background:rgba(0,0,0,0.6);
+        }
+
+        .hero-content{
+            position:relative;
+            z-index:1;
+        }
+
+        .hero h2{
+            font-size:55px;
+            margin-bottom:20px;
+        }
+
+        .hero p{
+            font-size:22px;
+            margin-bottom:20px;
+        }
+
+        .btn{
+            background:#facc15;
+            color:black;
+            padding:14px 28px;
+            border-radius:30px;
+            text-decoration:none;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:white;
+        }
+
+        /* SPECIAL OFFERS */
+
+        .offers{
+            padding:50px 8%;
+            background:white;
+        }
+
+        .offers h2{
+            text-align:center;
+            margin-bottom:40px;
+            font-size:38px;
+            color:#1e3a8a;
+        }
+
+        .offer-container{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:25px;
+        }
+
+        .offer-card{
+            background:#0f172a;
+            color:white;
+            padding:25px;
+            border-radius:15px;
+            text-align:center;
+            transition:0.3s;
+        }
+
+        .offer-card:hover{
+            transform:translateY(-8px);
+        }
+
+        .offer-card h3{
+            color:#facc15;
+            margin-bottom:15px;
+        }
+
+        /* CATEGORY SECTION */
+
+        section{
+            padding:60px 8%;
+        }
+
+        section h2{
+            text-align:center;
+            margin-bottom:40px;
+            font-size:38px;
+            color:#1e3a8a;
+        }
+
+        .product-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:30px;
+        }
+
+        .product-card{
+            background:white;
+            border-radius:18px;
+            overflow:hidden;
+            box-shadow:0 4px 15px rgba(0,0,0,0.1);
+            transition:0.4s;
+        }
+
+        .product-card:hover{
+            transform:translateY(-10px);
+        }
+
+        .product-card img{
+            width:100%;
+            height:230px;
+            object-fit:cover;
+        }
+
+        .product-info{
+            padding:20px;
+        }
+
+        .product-info h3{
+            margin-bottom:10px;
+            color:#111827;
+        }
+
+        .product-info p{
+            margin-bottom:10px;
+            color:#555;
+            line-height:1.5;
+        }
+
+        .price{
+            color:#dc2626;
+            font-size:22px;
+            font-weight:bold;
+        }
+
+        .availability{
+            display:inline-block;
+            margin-top:10px;
+            padding:8px 14px;
+            border-radius:20px;
+            font-size:14px;
+            font-weight:bold;
+        }
+
+        .in-stock{
+            background:#dcfce7;
+            color:#166534;
+        }
+
+        .limited{
+            background:#fef3c7;
+            color:#92400e;
+        }
+
+        /* FOOTER */
+
+        footer{
+            background:#0f172a;
+            color:white;
+            text-align:center;
+            padding:30px;
+            margin-top:50px;
+        }
+
+        footer p{
+            margin:10px 0;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:768px){
+
+            .hero h2{
+                font-size:38px;
+            }
+
+            .hero p{
+                font-size:18px;
+            }
+
+            nav a{
+                display:block;
+                margin:10px auto;
+                width:220px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>TechZone Gadget Store</h1>
+        <p>Your Ultimate Destination for Modern Electronics</p>
+
+        <nav>
+            <a href="#smartphones">Smartphones</a>
+            <a href="#laptops">Laptops</a>
+            <a href="#audio">Audio & Headphones</a>
+            <a href="#wearables">Wearables</a>
+            <a href="#gaming">Gaming Accessories</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <div class="hero">
+        <div class="hero-content">
+            <h2>Explore The Future of Technology</h2>
+            <p>Discover premium gadgets with amazing deals and new arrivals.</p>
+            <a href="#smartphones" class="btn">Shop Now</a>
+        </div>
+    </div>
+
+    <!-- SPECIAL OFFERS -->
+
+    <section class="offers">
+        <h2>Special Offers & New Arrivals</h2>
+
+        <div class="offer-container">
+
+            <div class="offer-card">
+                <h3>🔥 Mega Smartphone Sale</h3>
+                <p>Get up to 20% OFF on selected flagship smartphones.</p>
+            </div>
+
+            <div class="offer-card">
+                <h3>🎧 New Audio Collection</h3>
+                <p>Latest wireless headphones with premium sound quality.</p>
+            </div>
+
+            <div class="offer-card">
+                <h3>⌚ Smartwatch Launch</h3>
+                <p>Check out newly released wearable technology devices.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SMARTPHONES -->
+
+    <section id="smartphones">
+        <h2>Smartphones</h2>
+
+        <div class="product-grid">
+
+            <div class="product-card">
+                <img src="./images/smartphones/iPhone-15-pro.jpg">
+
+                <div class="product-info">
+                    <h3>iPhone 15 Pro</h3>
+                    <p>Powerful A17 Pro chip with advanced camera system and titanium design.</p>
+                    <p class="price">$1,199</p>
+                    <span class="availability in-stock">In Stock</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="./images/smartphones/s24 ultra.webp">
+
+                <div class="product-info">
+                    <h3>Samsung Galaxy S24 Ultra</h3>
+                    <p>Premium Android smartphone with AI features and 200MP camera.</p>
+                    <p class="price">$1,099</p>
+                    <span class="availability limited">Limited Stock</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="./images/smartphones/google-pixel-9-5k-2.avif">
+
+                <div class="product-info">
+                    <h3>Google Pixel 9</h3>
+                    <p>Smart AI-powered smartphone with exceptional photography capabilities.</p>
+                    <p class="price">$899</p>
+                    <span class="availability in-stock">Available</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LAPTOPS -->
+
+    <section id="laptops">
+        <h2>Laptops</h2>
+
+        <div class="product-grid">
+
+            <div class="product-card">
+                <img src="./images/laptops/macbookm3.webp">
+
+                <div class="product-info">
+                    <h3>MacBook Pro M3</h3>
+                    <p>High-performance laptop designed for creators and professionals.</p>
+                    <p class="price">$1,999</p>
+                    <span class="availability in-stock">In Stock</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="./images/laptops/dell-xps.jpg">
+
+                <div class="product-info">
+                    <h3>Dell XPS 15</h3>
+                    <p>Elegant ultrabook with stunning InfinityEdge display and Intel Core i9.</p>
+                    <p class="price">$1,699</p>
+                    <span class="availability limited">Limited Stock</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="./images/laptops/asusrog.jpg">
+
+                <div class="product-info">
+                    <h3>ASUS ROG Strix</h3>
+                    <p>Gaming laptop with RTX graphics and ultra-fast refresh rate display.</p>
+                    <p class="price">$1,499</p>
+                    <span class="availability in-stock">Available</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- AUDIO -->
+
+    <section id="audio">
+        <h2>Audio & Headphones</h2>
+
+        <div class="product-grid">
+
+            <div class="product-card">
+                <img src="./images/audio/Sony-WH1000XM5-review.jpg">
+
+                <div class="product-info">
+                    <h3>Sony WH-1000XM5</h3>
+                    <p>Industry-leading noise cancellation with premium sound quality.</p>
+                    <p class="price">$399</p>
+                    <span class="availability in-stock">In Stock</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="./images/audio/apple-airpods-pro-3.webp">
+
+                <div class="product-info">
+                    <h3>Apple AirPods Pro</h3>
+                    <p>Wireless earbuds with spatial audio and active noise cancellation.</p>
+                    <p class="price">$249</p>
+                    <span class="availability available">Available</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="./images/audio/jbl.webp">
+
+                <div class="product-info">
+                    <h3>JBL Flip 6 Speaker</h3>
+                    <p>Portable waterproof Bluetooth speaker with deep bass performance.</p>
+                    <p class="price">$149</p>
+                    <span class="availability limited">Limited Stock</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WEARABLES -->
+
+    <section id="wearables">
+        <h2>Smartwatches & Wearables</h2>
+
+        <div class="product-grid">
+
+            <div class="product-card">
+                <img src="./images/wearables/applewatch.jpg">
+
+                <div class="product-info">
+                    <h3>Apple Watch Series 9</h3>
+                    <p>Advanced health tracking and powerful smartwatch features.</p>
+                    <p class="price">$499</p>
+                    <span class="availability in-stock">In Stock</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="./images/wearables/samsung-watch.avif">
+
+                <div class="product-info">
+                    <h3>Samsung Galaxy Watch 6</h3>
+                    <p>Stylish smartwatch with fitness tracking and AMOLED display.</p>
+                    <p class="price">$349</p>
+                    <span class="availability available">Available</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="./images/wearables/fitbitwatch.jpg">
+
+                <div class="product-info">
+                    <h3>Fitbit Charge 6</h3>
+                    <p>Fitness-focused wearable with heart rate and sleep monitoring.</p>
+                    <p class="price">$199</p>
+                    <span class="availability limited">Limited Stock</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- GAMING -->
+
+    <section id="gaming">
+        <h2>Gaming Accessories</h2>
+
+        <div class="product-grid">
+
+            <div class="product-card">
+                <img src="./images/gaming/gaming-keyboard.jpg">
+
+                <div class="product-info">
+                    <h3>Razer Gaming Keyboard</h3>
+                    <p>Mechanical RGB gaming keyboard with ultra-fast switches.</p>
+                    <p class="price">$179</p>
+                    <span class="availability in-stock">In Stock</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="./images/gaming/logitechgpro.jpg">
+
+                <div class="product-info">
+                    <h3>Logitech G Pro Mouse</h3>
+                    <p>Professional esports gaming mouse with precision tracking.</p>
+                    <p class="price">$129</p>
+                    <span class="availability available">Available</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="./images/gaming/ps5-controller.webp">
+
+                <div class="product-info">
+                    <h3>PlayStation 5 Controller</h3>
+                    <p>Next-generation wireless controller with haptic feedback.</p>
+                    <p class="price">$89</p>
+                    <span class="availability limited">Limited Stock</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <h2>TechZone Gadget Store</h2>
+        <p>Innovation • Technology • Performance</p>
+        <p>Email: support@techzone.com</p>
+        <p>Phone: +94 77 123 4567</p>
+        <p>© 2026 TechZone Gadget Store | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
